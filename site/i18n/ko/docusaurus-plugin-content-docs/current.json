@@ -191,6 +191,9 @@
   "sidebar.updates.doc.update-log/4-7-6-ruby-4-0-10-security-upgrade-2026-11-19": {
     "message": "Mastodon 4.7.6 및 Ruby 4.0.10 보안 업데이트"
   },
+  "sidebar.updates.doc.update-log/4-7-7-security-upgrade-2026-12-03": {
+    "message": "Mastodon 4.7.7 보안 업데이트"
+  },
   "sidebar.updates.doc.update-log/nginx-usn-9159-1-security-patch-2026-11-19": {
     "message": "Nginx USN-9159-1 보안 업데이트 및 검증"
   },
