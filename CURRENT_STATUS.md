@@ -1,18 +1,18 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-11-27 (JST).
+> **Last documented checkpoint:** 2026-12-03 (JST).
 >
 > This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance and the latest Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
 
-**Weekly R2 media-cache maintenance is now in regular operation.** The next timer elapse recorded at the Nov 23 review is **2026-11-29, 04:00 JST**; no additional manual validation or duplicate cleanup is required unless an alert, failure, or configuration change makes it necessary. The external Healthchecks dashboard receipt has not been separately inspected.
+**Mastodon 4.7.7 technical deployment is complete.** Remaining follow-up: user-facing notice and confirmation of source-branch remote push; preserve rollback resources. No further server change is indicated by the observed checks. Weekly R2 media-cache maintenance remains in regular operation by the previous decision; the Nov 29 timer execution has not been independently verified in this update. No duplicate cleanup is required absent an alert, failure or configuration change.
 
 ## Workstream status
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
-| Mastodon 4.7.6 + Ruby 4.0.10 security upgrade | **Deployed and verified Nov 19:** Web and Sidekiq healthy on new image; local health endpoint and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
+| Mastodon 4.7.7 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 3:** Web and Sidekiq healthy on new image; local health endpoint OK and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
 | Nginx USN-9182-1 security patch | **Installed Nov 22; verified Nov 27:** `nginx` / `nginx-common` installed and candidate `1.24.0-2ubuntu7.21`; running master binary hash matches installed binary; configuration passes, service active, public HTTPS health 200 | Installation actor unconfirmed; no manual update or restart needed; prior origin HTTP/2 decision unchanged, negotiation not retested |
 | R2 media legacy cleanup | Historical media/preview-card batches completed | Do not rerun previously successful deletion batches |
 | Residual nested-path media | **Preserved by decision**: 73,071 objects; 14.601 GiB based on rounded inventory | No broad removal or recovery without specific grounds |
@@ -23,9 +23,17 @@
 | R2 credential scope | Dedicated media/backup tokens installed; historical broad administrator token revoked | No repeat rotation needed absent new evidence |
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
-| Operational documentation | Nov 27 Nginx post-update verification recorded in mastodon-lab; prior handbook consolidation retained | Continue only when actual state/decision changes |
+| Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
 
-## Mastodon 4.7.6 / Ruby 4.0.10 checkpoint (Nov 19)
+## Mastodon 4.7.7 security upgrade checkpoint (Dec 3)
+
+- Official `v4.7.7` merged without conflicts into local branch `upgrade-4.7.7`, commit `672c514c81`. Ruby 4.0.10 and the custom Nori/Featured Tag changes were preserved; no database migration or search-index file changes were reported.
+- One image build completed: `mustardkim/mastodon-mustard:v4.7.7-ruby4.0.10-672c514c81`. Initial isolated version-check and backup-permission errors were resolved before deployment; no rebuild was needed.
+- Prior 4.7.6 image presence confirmed; Compose override backed up at `/opt/mastodon/docker-compose.override.yml.bak-pre-4.7.7-20261202T153525Z`. Only Web and Sidekiq image references changed; both containers were recreated.
+- Final observed checks: Web and Sidekiq healthy; origin health OK; public HTTPS health 200; Rails Mastodon 4.7.7, Ruby 4.0.10; Nori enabled; Elasticsearch mismatches `[]`. No DB migration, reindex or unrelated service restart performed.
+- Scoped operational verification complete, not a full regression audit. Remote source-branch push and user-facing notice remain unconfirmed. See [full upgrade log](update-log/4-7-7-security-upgrade-2026-12-03.md).
+
+## Mastodon 4.7.6 / Ruby 4.0.10 checkpoint (Nov 19; historical)
 
 - From local branch `upgrade-4.7.6`, official `v4.7.6` was merged into the customized source at commit `5bdc0290c0`; the only merge conflict was the Ruby version line in `Gemfile.lock`. The Ruby 4.0.10 version references and retained Nori source files were checked. Source branch remote push has not been confirmed.
 - One Docker image build completed: `mustardkim/mastodon-mustard:v4.7.6-ruby4.0.10-5bdc0290c0`. The effective Compose override was backed up and its two Web/Sidekiq image references updated. A scoped `docker compose up -d --no-deps --no-build --pull never web sidekiq` replaced those containers.
@@ -79,6 +87,7 @@
 
 ## Source records
 
+- [Mastodon 4.7.7 security upgrade, Dec 3](update-log/4-7-7-security-upgrade-2026-12-03.md)
 - [Nginx USN-9182-1 post-update verification, Nov 27](update-log/nginx-usn-9182-1-post-update-verification-2026-11-27.md)
 - [Mastodon 4.7.6 / Ruby 4.0.10 security upgrade, Nov 19](update-log/4-7-6-ruby-4-0-10-security-upgrade-2026-11-19.md)
 - [Nginx USN-9159-1 security update and verification, Nov 19](update-log/nginx-usn-9159-1-security-patch-2026-11-19.md)
