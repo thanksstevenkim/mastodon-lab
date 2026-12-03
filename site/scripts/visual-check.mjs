@@ -93,6 +93,16 @@ checks.push(
   {name: 'security-477-mobile-ko', path: 'ko/records/update-log/4-7-7-security-upgrade-2026-12-03', width: 390, height: 844, expected: '.lab-doc--update-log', anchor: 'post-deployment-evidence', bodyText: '관측 시점의 정상 상태'},
 );
 
+// Infrastructure records preserve historical evidence boundaries and section IDs.
+checks.push(
+  {name: 'r2-backup-desktop-ko', path: 'ko/records/operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: '3-legacy-media-object-inventory-after-cleanup', bodyText: '과거 복구 시점을 영구적으로 폐기'},
+  {name: 'r2-media-desktop-ko', path: 'ko/records/operations/cloudflare-r2-media-cleanup-and-weekly-automation-2026-11-15', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: '2026-11-23-review-first-scheduled-weekly-run', bodyText: '적격 객체가 0개인 성공적인 정책 실행'},
+  {name: 'website-monitor-desktop-ko', path: 'ko/records/operations/website-healthchecks-monitoring-2026-11-15', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'limitations-and-operations', bodyText: '완전히 독립적인 외부 점검이 아닙니다'},
+  {name: 'sidekiq-audit-desktop-ko', path: 'ko/records/operations/sidekiq-delivery-retries-and-daily-audit-2026-10-26', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'retry-and-dead-set-investigation', bodyText: '재시도 수 감소는 전송 성공 지표가 아닙니다'},
+  {name: 'r2-backup-mobile-ko', path: 'ko/records/operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16', width: 390, height: 844, expected: '.lab-doc--operations', anchor: '3-legacy-media-object-inventory-after-cleanup', bodyText: '과거 복구 시점을 영구적으로 폐기'},
+  {name: 'sidekiq-audit-mobile-ko', path: 'ko/records/operations/sidekiq-delivery-retries-and-daily-audit-2026-10-26', width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'daily-audit-installation-and-verification', bodyText: '재시도 수 감소는 전송 성공 지표가 아닙니다'},
+);
+
 const koreanCategories = {incidents: '장애 기록', runbooks: '운영 절차서', operations: '운영 기록', 'update-log': '업데이트 기록'};
 
 let browser;
