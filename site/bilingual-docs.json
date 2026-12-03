@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "baseline": "64f232b8abccfc1cc17b8c8ee8ef8aa3bafe825b",
+  "legacy": {
+    "incidents/000-ticket-template.md": "148eb3358f02061a8d758d627939363ed3eef080",
+    "incidents/001-cloudflare-521-after-upgrade.md": "c969b52804c631157960f4fc1a61d362775baa29",
+    "incidents/002-elasticsearch-service-name.md": "e51056f51546b13b9af822dea1766a95f8598069",
+    "incidents/003-docker-image-push-failed-due-to-authentication-error.md": "41af4d6d64ea2cbbc6d0eba60bdc3795a3b05db6",
+    "incidents/004-yarn-checksum-mismatch-during-upgrade.md": "ba614cbd585de37b684dc4539cfc89dc3d37e5cf",
+    "incidents/005-ruby-runtime-version-mismatch.md": "b1a1420b6c4a73f8f56ba463cdac192048eab3ef",
+    "incidents/006-merge-conflicts-after-upstream-merge.md": "690ab00771fe6620ad2cb59709b2209697fa113c",
+    "incidents/007-database-migration-incomplete-after-upgrade.md": "bf48e44ad9efdee8921cd91df75f76a87c32b685",
+    "incidents/008-git-hooks-executed-with-an-invalid-hookspath.md": "09f4d6581ca523586129df3bf98a5f0d44d62474",
+    "incidents/009-github-actions-failures-from-fork-drift.md": "76ef46a4cdd7aa209ad66cca1c9044eb4ac59ff3",
+    "incidents/010-automated-registration-abuse-boomprotocolprobe.md": "ad22b0bf7116b3ddce8ba6184499f26e98c9e082",
+    "incidents/011-credential-stuffing-ioc-investigation.md": "223dce25b41f51abdf950505a83a496764a80fcb",
+    "incidents/012-sidekiq-pull-queue-backlog-after-account-deletion.md": "e7c9d184bc4702859ae1ac5727d0ffdb6da4c9ed",
+    "incidents/013-intermittent-web-latency-and-webfinger-request-concentration.md": "4d109b5878063cbe761ebdcc59eb8462a981e7fe",
+    "operations/budae-jjigae-retirement-2026-10-23.md": "40c3465fa993ea3bbc518eea6b7b4239264c3bf3",
+    "operations/elasticsearch-pre-nori-snapshot-r2-archive-and-disaster-recovery-2026-10-25.md": "1f02d69a43cc4adcd066b6a31148597a8d06a540",
+    "operations/matrix-signup-bot-push-notifications.md": "7b7a95cb367f971c1a1188f1e7a3e167dfca76e8",
+    "operations/production-maintenance-sidekiq-pghero-r2-nori-2026-10-25-26.md": "5f936673d7e1caa39313a29144fb914c7320bca9",
+    "operations/ubuntu-24-04-package-updates-and-reboot-2026-11-15.md": "17e3c2a72735ecee5a74ff5b1b53063888c5832d",
+    "runbooks/backup.md": "49827c7bff7241ee3b5c58f024d89f4329ca8058",
+    "runbooks/cloudflare.md": "aa943cffe1ea42432af2a35efd60d22229839039",
+    "runbooks/cost.md": "4b487ec6215fec157bcff362ad8f9ba56a51553d",
+    "runbooks/docker.md": "8c057b8d7fd33509f8a5b49c8a20a4bedb450d8f",
+    "runbooks/mastodon-signup-review-bot.md": "c63819a4c43183e7cbd580b91bc61955493ac142",
+    "runbooks/oauth-application-fingerprint-blocklist.md": "8f228a9b9b3187c2d6a8646c39660d29f6a752f5",
+    "runbooks/oauth-application-name-blocklist.md": "1b2e6d5ac19010f12d51f1f96234188975ebdb15",
+    "runbooks/pre-registration-hcaptcha.md": "7529bc87ad93c86ebf6f919e85ed6353226ee1b4",
+    "runbooks/server-setup.md": "60ba1db492743abf76454211c23f2f95f4a1f10d",
+    "runbooks/troubleshooting.md": "b7d2cd50ddb4f3cc86ffebf9ce0f779a492866ed",
+    "update-log/4-6-2.md": "22ee9e0a51a6db75d28ab32deb5080dd1a8af268",
+    "update-log/4-6-4.md": "e39edb2e6bb79f8a3dc0c212ff29c0fd2b96069e",
+    "update-log/4-6-5.md": "3b70038191a435fdad8fffa27dece41434ed8523",
+    "update-log/4-6-6.md": "6079a3adba13acd954241ab338e87572e2127cfd",
+    "update-log/4-7-1.md": "97065b15f500ffaab192591563cbca6928dfea9f",
+    "update-log/4-7-2.md": "dd8afdb539ee57e36ccdc2af40d1777d3f28ccfc",
+    "update-log/4-7-3-ruby-4-0-9-official-base-and-gem-security-2026-10-24.md": "155c1c397acc198832f1388e815eecd034424177",
+    "update-log/4-7-3-ruby-4-0-9-security-maintenance-2026-10-23.md": "403349cc44c058522d71c812c2add5999c072a5d",
+    "update-log/4-7-3-security-maintenance-2026-10-22.md": "06cf637dfacec65f297e3e5a273f1c6589526105",
+    "update-log/4-7-3.md": "157320dfda661d9ee77d148667c2bd423326892d",
+    "update-log/nginx-usn-9159-1-security-patch-2026-11-19.md": "15bb17bee2511c44852950266ca4132dff76fd5d",
+    "update-log/nginx-usn-9182-1-post-update-verification-2026-11-27.md": "fb90cf22114a4ba5034b71faf7f8b25feaff1a2e"
+  },
+  "pairs": {
+    "incidents/014-nginx-restart-dns-failure-after-glibc-update-2026-11-13.md": {
+      "source": "22626f7aa94ccec56076442f837b16697d4308d7",
+      "korean": "e7aec39dfbe9c8b8cbbef446d114057eab3133ab"
+    },
+    "operations/account-approval-policy.md": {
+      "source": "ce91a8b125dea11d0d174c2bbc78b7b53d28d6dd",
+      "korean": "2db14c34d794442974eaffd191ee1530c1f8b44d"
+    },
+    "operations/anti-spam-evolution.md": {
+      "source": "981107f97245932aa1b8baf1d26ed9e3bf58ec9d",
+      "korean": "ab078cc3b7234368a4a2f20bc2376f3c4b4ee69d"
+    },
+    "operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16.md": {
+      "source": "5b542a519216ed7d8f15564654ad26d2099d2408",
+      "korean": "3fe4702b2c878c70df505b9d09ce97c377293439"
+    },
+    "operations/cloudflare-r2-media-cleanup-and-weekly-automation-2026-11-15.md": {
+      "source": "45afd4e8d1450695495491d9f8628b702a2d4e18",
+      "korean": "272efce32078d1f53ad188f72cde19586c0b5509"
+    },
+    "operations/cryptographic-readiness-audit-2026-12-03.md": {
+      "source": "250d411fd17e87ff6b80c52722690b3e0d932b16",
+      "korean": "a0b0ebf08cf42adbf191d0c1cfaa843d792da39f"
+    },
+    "operations/federation-governance.md": {
+      "source": "1ba2899f29651076707c686fcc9766a5c7933c1f",
+      "korean": "1703070585494227a6eaa1e355cda4995c959135"
+    },
+    "operations/korean-nori-search-development-and-ci-validation-2026-10-25.md": {
+      "source": "c7fd6871b4304a6faa1a5b03ae68bc22ab0a98ba",
+      "korean": "e9c0c863affe83551453f3a21a2b9725ecbafa23"
+    },
+    "operations/korean-nori-search-production-cutover-2026-11-02-03.md": {
+      "source": "71febeef76d04a7bef77b7b5fa4a7f267e197f50",
+      "korean": "136aaf0be898df053e06eae9e2368e3453c8eeb1"
+    },
+    "operations/moderation-fairness-and-limits-2026-10-30.md": {
+      "source": "14958d0a2d10296f14c4c1a0cbcd70807cbeb077",
+      "korean": "742615221e62db08e996d74c7911d4d66d93a83d"
+    },
+    "operations/moderation-philosophy.md": {
+      "source": "6e669361249029505e2f4029c59362205a644ca2",
+      "korean": "b3294ae3fe2a8505e1a3b553dd0f1c6b2b3a815a"
+    },
+    "operations/sidekiq-delivery-retries-and-daily-audit-2026-10-26.md": {
+      "source": "731fc4f8ffe70764a33f64a466d27f284eecffd2",
+      "korean": "03ce73e93f03f9196cd22921473c7e9583c22643"
+    },
+    "operations/website-healthchecks-monitoring-2026-11-15.md": {
+      "source": "ba7f14a1d50e93eb9a05e4282eb54883b9339052",
+      "korean": "09d6f6e3f290e3332cf51134e41e0dd723698214"
+    },
+    "runbooks/runtime-dependency-security-patches.md": {
+      "source": "c1c0b5e4e669112ef85e78e0e0fff2ead4c89109",
+      "korean": "02abd9ad0f54ae54c9a3da07b1f9657f24933af1"
+    },
+    "runbooks/spam-and-moderation.md": {
+      "source": "945c080cd5bc548f93765c06398679ca7901b146",
+      "korean": "ae85d2d0ff2698582606b27b3b7666a27372beed"
+    },
+    "runbooks/upgrade.md": {
+      "source": "05d92daf0e000b4c463dacc43a437cea495b7daf",
+      "korean": "c21a459d3234e61c08f9ae040033c2899bd70c2d"
+    },
+    "update-log/4-7-5-security-upgrade-2026-11-13.md": {
+      "source": "3a6b242d0feb64e917688bd55969a6ca03380da0",
+      "korean": "8d7473619e3c90ff6c344123c73cd6c7b8fcea57"
+    },
+    "update-log/4-7-6-ruby-4-0-10-security-upgrade-2026-11-19.md": {
+      "source": "31baa51d75fe42116c30faea0ac2c501b2b7e1c8",
+      "korean": "cfc4285faff839f8f34e1a887c5e286867954c3b"
+    },
+    "update-log/4-7-7-security-upgrade-2026-12-03.md": {
+      "source": "da4ec7bcb33e624b57a82fa426b57001c6823e1b",
+      "korean": "16e967519b0def2c1e3f765fd0a8de6bf8411473"
+    }
+  }
+}

@@ -17,6 +17,8 @@
 
 **현재 작업 현황:** [Current Operations Status](CURRENT_STATUS.md) — 기록된 결정, 대기 중인 점검과 다음 작업을 정리한 문서입니다(실시간 모니터링 아님, 영어).
 
+**문서 작성 정책:** 신규 및 갱신 공개 운영 기록은 동일 PR에서 영어 원문과 전체 한국어 번역을 함께 작성합니다. [기여 지침](CONTRIBUTING.md) 및 [한국어 사이트](https://thanksstevenkim.github.io/mastodon-lab/ko/)를 참고하세요. 변경 없는 기존 미번역 기록은 그대로 제공합니다.
+
 ## 저장소 안내
 
 | 분류 | 내용 |
