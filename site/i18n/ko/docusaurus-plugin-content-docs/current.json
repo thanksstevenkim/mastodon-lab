@@ -83,6 +83,9 @@
   "sidebar.operations.doc.operations/cloudflare-r2-media-cleanup-and-weekly-automation-2026-11-15": {
     "message": "Cloudflare R2 미디어 정리와 주간 자동화"
   },
+  "sidebar.operations.doc.operations/cryptographic-readiness-audit-2026-12-03": {
+    "message": "암호 체계 전환 대비 감사"
+  },
   "sidebar.operations.doc.operations/elasticsearch-pre-nori-snapshot-r2-archive-and-disaster-recovery-2026-10-25": {
     "message": "Nori 도입 전 Elasticsearch 스냅샷, R2 보관 및 재해 복구"
   },
