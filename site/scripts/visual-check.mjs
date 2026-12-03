@@ -103,6 +103,16 @@ checks.push(
   {name: 'sidekiq-audit-mobile-ko', path: 'ko/records/operations/sidekiq-delivery-retries-and-daily-audit-2026-10-26', width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'daily-audit-installation-and-verification', bodyText: '재시도 수 감소는 전송 성공 지표가 아닙니다'},
 );
 
+// Community records: verify Korean bodies and the current approval-based registration policy.
+checks.push(
+  {name: 'spam-moderation-desktop-ko', path: 'ko/records/runbooks/spam-and-moderation', width: 1280, height: 800, expected: '.lab-doc--runbooks', anchor: 'registration-policy', bodyText: '가입 검토 봇을 통한 Matrix 알림'},
+  {name: 'moderation-philosophy-desktop-ko', path: 'ko/records/operations/moderation-philosophy', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'principles', bodyText: '제재의 엄격함보다 일관성이 중요합니다'},
+  {name: 'federation-governance-desktop-ko', path: 'ko/records/operations/federation-governance', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'guiding-principles', bodyText: '개인적인 의견 충돌과 인스턴스 차원의 결정을 구분합니다'},
+  {name: 'account-approval-desktop-ko', path: 'ko/records/operations/account-approval-policy', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'current-policy', bodyText: '머스타드는 현재 승인제 가입을 사용합니다'},
+  {name: 'anti-spam-evolution-desktop-ko', path: 'ko/records/operations/anti-spam-evolution', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'related-operational-decision', bodyText: '개방형 가입 자체만이 주된 문제는 아니었습니다'},
+  {name: 'spam-moderation-mobile-ko', path: 'ko/records/runbooks/spam-and-moderation', width: 390, height: 844, expected: '.lab-doc--runbooks', anchor: 'registration-policy', bodyText: '대기 중인 계정의 수동 승인 또는 거절'},
+);
+
 const koreanCategories = {incidents: '장애 기록', runbooks: '운영 절차서', operations: '운영 기록', 'update-log': '업데이트 기록'};
 
 let browser;
