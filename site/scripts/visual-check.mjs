@@ -85,6 +85,14 @@ checks.push(
   {name: 'nori-cutover-mobile-ko', path: 'ko/' + noriCutover, width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'final-production-evidence', bodyText: '경고가 사라졌음을 확인'},
 );
 
+// Security-maintenance translations use the same bilingual record checks.
+checks.push(
+  {name: 'security-patch-desktop-ko', path: 'ko/records/runbooks/runtime-dependency-security-patches', width: 1280, height: 800, expected: '.lab-doc--runbooks', anchor: '8-rollback-and-documentation', bodyText: '건너뛴 워크플로는 통과의 근거가 아닙니다'},
+  {name: 'security-476-desktop-ko', path: 'ko/records/update-log/4-7-6-ruby-4-0-10-security-upgrade-2026-11-19', width: 1280, height: 800, expected: '.lab-doc--update-log', anchor: 'post-deployment-evidence', bodyText: '관측 시점의 상태'},
+  {name: 'security-477-desktop-ko', path: 'ko/records/update-log/4-7-7-security-upgrade-2026-12-03', width: 1280, height: 800, expected: '.lab-doc--update-log', anchor: 'deployment-and-resolved-procedural-errors', bodyText: '검증 명령어의 오류이지 이미지 결함의 증거가 아닙니다'},
+  {name: 'security-477-mobile-ko', path: 'ko/records/update-log/4-7-7-security-upgrade-2026-12-03', width: 390, height: 844, expected: '.lab-doc--update-log', anchor: 'post-deployment-evidence', bodyText: '관측 시점의 정상 상태'},
+);
+
 const koreanCategories = {incidents: '장애 기록', runbooks: '운영 절차서', operations: '운영 기록', 'update-log': '업데이트 기록'};
 
 let browser;
@@ -180,7 +188,7 @@ try {
         errors.push('Expected Korean evidence-boundary text not found');
       }
       if (await page.locator('.lab-doc__translation').count()) {
-        errors.push('Translated Nori record incorrectly marked as untranslated');
+        errors.push('Translated record incorrectly marked as untranslated');
       }
       if (check.path === 'ko/' + noriCutover) {
         const links = await body.locator('a[href]').evaluateAll((items) => items.map((a) => new URL(a.href).pathname.replace(/\/$/, '')));
