@@ -75,6 +75,16 @@ checks.push({...checks.find((check) => check.name === 'incident-mobile'), name: 
 checks.push({name: 'untranslated-runbook-ko', path: 'ko/records/runbooks/backup', width: 1280, height: 800, expected: '.lab-doc--runbooks'});
 checks.push({...checks.find((check) => check.name === 'runbook-mobile'), name: 'runbook-mobile-ko', path: 'ko/' + checks.find((check) => check.name === 'runbook-mobile').path});
 
+// Verify both translated Nori records, including their source-language
+// counterparts and the original section IDs used by the table of contents.
+const noriDevelopment = 'records/operations/korean-nori-search-development-and-ci-validation-2026-10-25';
+const noriCutover = 'records/operations/korean-nori-search-production-cutover-2026-11-02-03';
+checks.push(
+  {name: 'nori-development-desktop-ko', path: 'ko/' + noriDevelopment, width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'deployment-boundary-and-open-risks', bodyText: '이번 작업에서는 배포하거나 활성화하지 않았습니다.'},
+  {name: 'nori-cutover-desktop-ko', path: 'ko/' + noriCutover, width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'final-production-evidence', bodyText: '경고가 사라졌음을 확인'},
+  {name: 'nori-cutover-mobile-ko', path: 'ko/' + noriCutover, width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'final-production-evidence', bodyText: '경고가 사라졌음을 확인'},
+);
+
 const koreanCategories = {incidents: '장애 기록', runbooks: '운영 절차서', operations: '운영 기록', 'update-log': '업데이트 기록'};
 
 let browser;
@@ -156,6 +166,29 @@ try {
           const englishPath = origin + base + check.path.replace(/^ko\//, '');
           const switchLinks = await navbar.locator('a[href]').evaluateAll((items) => items.map((a) => a.href.replace(/\/$/, '')));
           if (!switchLinks.includes(englishPath.replace(/\/$/, ''))) errors.push('English equivalent record link is missing');
+        }
+      }
+    }
+
+    if (check.anchor) {
+      const section = page.locator('.markdown h2[id="' + check.anchor + '"]');
+      if (await section.count() !== 1 || !(await section.isVisible())) {
+        errors.push('Missing translated section anchor: ' + check.anchor);
+      }
+      const body = page.locator('.markdown').first();
+      if (!(await body.innerText()).includes(check.bodyText)) {
+        errors.push('Expected Korean evidence-boundary text not found');
+      }
+      if (await page.locator('.lab-doc__translation').count()) {
+        errors.push('Translated Nori record incorrectly marked as untranslated');
+      }
+      if (check.path === 'ko/' + noriCutover) {
+        const links = await body.locator('a[href]').evaluateAll((items) => items.map((a) => new URL(a.href).pathname.replace(/\/$/, '')));
+        if (!links.includes(base + 'ko/' + noriDevelopment)) {
+          errors.push('Localized link to Nori development record missing');
+        }
+        if (!links.includes(base + 'ko/records/operations/elasticsearch-pre-nori-snapshot-r2-archive-and-disaster-recovery-2026-10-25')) {
+          errors.push('Localized link to untranslated recovery report missing');
         }
       }
     }
