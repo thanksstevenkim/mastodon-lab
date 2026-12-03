@@ -26,9 +26,22 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test bilingual documentation guard
+        run: node --test site/scripts/check-bilingual-docs.test.mjs
+      - name: Validate bilingual documentation before publication
+        env:
+          BASE_SHA: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test -n "$BASE_SHA"
+            node site/scripts/check-bilingual-docs.mjs --base "$BASE_SHA"
+          else
+            node site/scripts/check-bilingual-docs.mjs
+          fi
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

@@ -1,6 +1,6 @@
-# Mastodon Operations Lab — Docusaurus UI prototype
+# Mastodon Operations Lab — Docusaurus site
 
-This folder is a **non-deployed prototype** for browsing existing Mastodon operations records. It does **not** replace the GitHub README or alter the production Mastodon server.
+This folder builds the public bilingual operations documentation site. It does **not** replace the GitHub README or alter the production Mastodon server.
 
 ## Try locally
 
@@ -13,7 +13,7 @@ npm run start
 # In a second terminal: npm run build
 ```
 
-The expected GitHub Pages path, **if deployment is later approved**, is `https://thanksstevenkim.github.io/mastodon-lab/`. No publishing workflow is part of this prototype.
+The published GitHub Pages site is `https://thanksstevenkim.github.io/mastodon-lab/`, with Korean at `/mastodon-lab/ko/`. The Pages workflow deploys main; pull-request builds do not deploy.
 
 ## Design
 
@@ -25,23 +25,20 @@ The expected GitHub Pages path, **if deployment is later approved**, is `https:/
 
 The site wraps the default Docusaurus `DocItem/Content` theme component. **Source Markdown files are not copied or moved**: Docusaurus reads `../incidents`, `../runbooks`, `../update-log`, and `../operations` directly. Existing GitHub file URLs remain intact.
 
-The site supports EN/KO navigation. Its landing page and prototype UI panels have Korean copy; complete technical documents remain English until translated. The Korean view explicitly marks untranslated source documents.
+The site supports EN/KO navigation and full translations for selected records. The Korean view explicitly marks unchanged legacy records without a Korean locale file.
 
 ## Boundaries
 
-- This PR is an interface experiment, not a site launch.
-- No GitHub Pages configuration or release deployment is modified.
 - Original Markdown files remain authoritative; UI panels summarize only selected observed details.
-- The build-only pull-request workflow performs no deployment.
-- A later production launch should separately decide navigation labels, source document title metadata (incident files use `# Ticket ID`), redirects, translated content, and final GitHub Pages routing.
+- The build-only pull-request workflow performs no deployment; the Pages workflow publishes after the guard and both locale builds pass.
 
 ## Korean interface translations
 
 - Keep the original English Markdown and all document IDs unchanged.
 - The Korean navbar/footer and sidebar labels are stored in the standard Docusaurus JSON dictionaries under `i18n/ko/`. Sidebar document keys use the stable document ID, not the English title. The Korean labels are navigation titles, not claims of a translated document body.
 - Docusaurus supplies its standard localized theme controls. Custom landing-page and prototype panel copy is maintained in the existing locale-aware React components.
-- When adding a document, add its Korean navigation label in `docusaurus-plugin-content-docs/current.json` (use the sidebar name `updates` for `update-log/`). Until a label is supplied, the original title is used.
-- Future translated Markdown goes in `i18n/ko/docusaurus-plugin-content-docs/current/` with the same relative path. Preserve commands, IDs, links, and the distinction between observations and hypotheses. No translated bodies are added by the interface phase.
+- When adding a document, add its Korean navigation label in `docusaurus-plugin-content-docs/current.json` (use the sidebar name `updates` for `update-log/`). A missing Korean title fails the bilingual guard.
+- Translated Markdown goes in `i18n/ko/docusaurus-plugin-content-docs/current/` with the same relative path. Preserve commands, IDs, links, and the distinction between observations and hypotheses. New and changed public records require both languages. See [contributing guidelines](../CONTRIBUTING.md).
 
 ## First translated records
 
@@ -50,3 +47,7 @@ The first four Korean bodies preserve source document IDs and section anchors. F
 Relative Markdown links between translated and fallback records are normalized to content-root references by `plugins/record-links.mjs` before Docusaurus resolves them. Its normal locale-aware resolution and strict broken-link check remain enabled; source Markdown and link targets are unchanged. The normalization test covers both source directories and preserves query/fragment suffixes.
 
 The featured SUP-0014 incident retains its original Markdown field headings. During site compilation, `plugins/incident-headings.mjs` converts subsequent H1 fields to H2, so the classic theme generates section anchors and TOC entries in both locales. The first source title is unchanged.
+
+## Bilingual documentation guard
+
+The policy adopted from the 19-pair / 41-legacy inventory pins unchanged legacy source blobs and records reviewed English/Korean pair fingerprints in `bilingual-docs.json`. Use `node site/scripts/check-bilingual-docs.mjs --record operations/example.md` from the repository root after reviewing both bodies, then run the guard and its tests as described in the contributing guidelines. The guard requires full Git history, runs on every PR without path filters, and also runs before GitHub Pages publication. It checks structural parity for changed/new pairs, not semantic translation quality. Existing records are not rewritten by the policy adoption.

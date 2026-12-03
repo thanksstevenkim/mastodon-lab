@@ -15,6 +15,8 @@ The repository demonstrates practical experience in:
 
 **Current work:** [Current Operations Status](CURRENT_STATUS.md) — a dated handoff of recorded decisions, pending checks, and next actions (not live monitoring).
 
+**Documentation policy:** New and updated public operational records must include a complete English/Korean pair in the same PR. See [contributing guidelines](CONTRIBUTING.md) and the [Korean site](https://thanksstevenkim.github.io/mastodon-lab/ko/). Unchanged legacy records remain available.
+
 ## Repository Guide
 
 | Area                       | Description                                                                     |
