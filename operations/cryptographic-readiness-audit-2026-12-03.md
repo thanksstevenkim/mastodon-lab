@@ -36,6 +36,17 @@ A gzip header establishes the outer container format only; it does not determine
 
 Detailed findings and task ordering belong in restricted operational records. Each remediation needs its own change scope, validation criteria and rollback procedure. No emergency key rotation or major-version upgrade was authorized by this audit.
 
+## Follow-up checkpoint: administrator SSH authentication (2026-12-04) {#administrator-ssh-authentication-checkpoint}
+
+**CRYPTO-001: scoped technical work completed.** The administrator's active RSA authentication dependency was removed after migrating routine clients to independently generated Ed25519 keys. The original audit above remains a historical read-only baseline.
+
+- Reviewed existing authorized keys, observed authentication history and relevant default-branch GitHub Actions workflows before making changes. Workflow inspection did not establish the absence of every external or indirect dependency.
+- Registered and tested replacement keys while retaining existing access; confirmed a separate emergency access path and preserved a restricted pre-change copy of the authorized-key file.
+- Removed only the targeted administrator RSA public key. Operator-provided terminal output confirmed the expected remaining key inventory, restrictive permissions and an active SSH service. Fresh connections using the intended replacement and backup keys were observed in authentication logs after removal. Administrator privileges were verified before removal, not independently reverified for every post-change session.
+- Verified the operator's separate GitHub SSH authentication and remote repository read access before the change. No GitHub credential changes or write test were required.
+
+The change was confined to administrator user authentication; no SSH daemon restart or host-key change was performed. It is not a server-wide ban on RSA, a post-quantum migration, or a comprehensive security validation. Other cryptographic follow-ups remain separate work. Recovery details, key inventories and fingerprints are intentionally omitted.
+
 ## Related records
 
 - [Mastodon 4.7.7 security upgrade](../update-log/4-7-7-security-upgrade-2026-12-03.md)
