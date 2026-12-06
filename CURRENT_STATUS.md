@@ -1,10 +1,12 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-03 (JST).
+> **Last documented checkpoint:** 2026-12-06 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance and the latest Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
+
+**Ubuntu kernel update and controlled reboot completed Dec 6.** Running 155 kernel; six Mastodon containers healthy, both bots running, no failed systemd units, public HTTPS 200, Nori enabled and mismatches `[]`. Preserve 149/151 kernels. No additional server changes indicated by the scoped checks. User-facing maintenance notices reported posted; no full restore or bot functional test. Continue scheduled maintenance without duplicate work.
 
 **Mastodon 4.7.7 technical deployment is complete.** Remaining follow-up: user-facing notice and confirmation of source-branch remote push; preserve rollback resources. No further server change is indicated by the observed checks. Weekly R2 media-cache maintenance remains in regular operation by the previous decision; the Nov 29 timer execution has not been independently verified in this update. No duplicate cleanup is required absent an alert, failure or configuration change.
 
@@ -12,6 +14,7 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
 | Mastodon 4.7.7 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 3:** Web and Sidekiq healthy on new image; local health endpoint OK and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
 | Nginx USN-9182-1 security patch | **Installed Nov 22; verified Nov 27:** `nginx` / `nginx-common` installed and candidate `1.24.0-2ubuntu7.21`; running master binary hash matches installed binary; configuration passes, service active, public HTTPS health 200 | Installation actor unconfirmed; no manual update or restart needed; prior origin HTTP/2 decision unchanged, negotiation not retested |
 | R2 media legacy cleanup | Historical media/preview-card batches completed | Do not rerun previously successful deletion batches |
@@ -24,6 +27,13 @@
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+
+## Ubuntu kernel update and controlled reboot checkpoint (Dec 6)
+
+- APT installed 155.155 with 5 upgrades, 7 new packages, 0 removals; 149/151 retained. Initramfs and GRUB checks passed. Reboot loaded 155 and restart-required flag cleared.
+- Website monitor recorded HTTP 502 at 14:03–14:06 JST and HTTP 200 at 14:07, with failure/success notification delivery reported in server logs. Web/Sidekiq health checks recovered around 14:06:47–49; all six containers healthy by 14:07:45, both bots running. Exact outage duration not measured.
+- Final checks: RAID [UU], cron active/enabled, timers scheduled, zero failed units, public HTTP 200, Mastodon 4.7.7 / Ruby 4.0.10, Nori enabled, mismatches `[]`. Seven DB archives observed before reboot (Nov 29–Dec 5 UTC); no restore or post-reboot backup execution verified.
+- Operator reported advance and completion notices posted. See [full maintenance record](operations/ubuntu-kernel-155-controlled-reboot-2026-12-06.md).
 
 ## Mastodon 4.7.7 security upgrade checkpoint (Dec 3)
 
@@ -86,6 +96,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Ubuntu kernel update and controlled reboot, Dec 6](operations/ubuntu-kernel-155-controlled-reboot-2026-12-06.md)
 
 - [Mastodon 4.7.7 security upgrade, Dec 3](update-log/4-7-7-security-upgrade-2026-12-03.md)
 - [Nginx USN-9182-1 post-update verification, Nov 27](update-log/nginx-usn-9182-1-post-update-verification-2026-11-27.md)

@@ -93,6 +93,12 @@ checks.push(
   {name: 'security-477-mobile-ko', path: 'ko/records/update-log/4-7-7-security-upgrade-2026-12-03', width: 390, height: 844, expected: '.lab-doc--update-log', anchor: 'post-deployment-evidence', bodyText: '관측 시점의 정상 상태'},
 );
 
+// December 6 kernel reboot: both locale routes and matching recovery anchor.
+checks.push(
+  {name: 'kernel-155-reboot-en', path: 'records/operations/ubuntu-kernel-155-controlled-reboot-2026-12-06', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'recovery-observations', bodyText: 'exact outage duration was not measured'},
+  {name: 'kernel-155-reboot-ko', path: 'ko/records/operations/ubuntu-kernel-155-controlled-reboot-2026-12-06', width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'recovery-observations', bodyText: '정확한 서비스 중단 시간은 측정하지 않았습니다'},
+);
+
 // Infrastructure records preserve historical evidence boundaries and section IDs.
 checks.push(
   {name: 'r2-backup-desktop-ko', path: 'ko/records/operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: '3-legacy-media-object-inventory-after-cleanup', bodyText: '과거 복구 시점을 영구적으로 폐기'},

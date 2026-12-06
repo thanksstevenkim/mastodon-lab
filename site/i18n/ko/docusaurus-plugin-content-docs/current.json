@@ -202,5 +202,8 @@
   },
   "sidebar.updates.doc.update-log/nginx-usn-9182-1-post-update-verification-2026-11-27": {
     "message": "Nginx USN-9182-1 업데이트 후 검증"
+  },
+  "sidebar.operations.doc.operations/ubuntu-kernel-155-controlled-reboot-2026-12-06": {
+    "message": "Ubuntu 커널 6.8.0-155 업데이트 및 계획 재부팅"
   }
 }

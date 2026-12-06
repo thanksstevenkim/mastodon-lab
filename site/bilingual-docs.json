@@ -93,6 +93,10 @@
       "source": "731fc4f8ffe70764a33f64a466d27f284eecffd2",
       "korean": "03ce73e93f03f9196cd22921473c7e9583c22643"
     },
+    "operations/ubuntu-kernel-155-controlled-reboot-2026-12-06.md": {
+      "source": "3bad6261182324b0a855c6b641672bf7ff728f60",
+      "korean": "196bb8c01cdd125541227c2c47e610378acd49eb"
+    },
     "operations/website-healthchecks-monitoring-2026-11-15.md": {
       "source": "ba7f14a1d50e93eb9a05e4282eb54883b9339052",
       "korean": "09d6f6e3f290e3332cf51134e41e0dd723698214"
