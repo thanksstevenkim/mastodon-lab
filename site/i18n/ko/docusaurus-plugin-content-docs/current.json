@@ -205,5 +205,8 @@
   },
   "sidebar.operations.doc.operations/ubuntu-kernel-155-controlled-reboot-2026-12-06": {
     "message": "Ubuntu 커널 6.8.0-155 업데이트 및 계획 재부팅"
+  },
+  "sidebar.operations.doc.operations/backup-permission-hardening-2026-12-07": {
+    "message": "백업 보호 검토 및 파일 권한 강화"
   }
 }

@@ -1,10 +1,12 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-06 (JST).
+> **Last documented checkpoint:** 2026-12-07 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
+
+**CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design scheduled Dec 13. Next scheduled CRYPTO review: Nginx TLS (Dec 8).
 
 **Ubuntu kernel update and controlled reboot completed Dec 6.** Running 155 kernel; six Mastodon containers healthy, both bots running, no failed systemd units, public HTTPS 200, Nori enabled and mismatches `[]`. Preserve 149/151 kernels. No additional server changes indicated by the scoped checks. User-facing maintenance notices reported posted; no full restore or bot functional test. Continue scheduled maintenance without duplicate work.
 
@@ -14,6 +16,7 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
 | Mastodon 4.7.7 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 3:** Web and Sidekiq healthy on new image; local health endpoint OK and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
 | Nginx USN-9182-1 security patch | **Installed Nov 22; verified Nov 27:** `nginx` / `nginx-common` installed and candidate `1.24.0-2ubuntu7.21`; running master binary hash matches installed binary; configuration passes, service active, public HTTPS health 200 | Installation actor unconfirmed; no manual update or restart needed; prior origin HTTP/2 decision unchanged, negotiation not retested |
@@ -21,12 +24,18 @@
 | Residual nested-path media | **Preserved by decision**: 73,071 objects; 14.601 GiB based on rounded inventory | No broad removal or recovery without specific grounds |
 | DB–R2 consistency | Limited samples only; one remote account header still unrecovered | No full integrity claim or automatic remedial batch |
 | DB backup isolation | **Completed**: private `mustard-db-backups` with scoped credentials; seven historical archives copied | Name/size comparisons only; full restore/hash checks not completed |
-| Scheduled DB backup | **Private-bucket daily archives through Nov 23 confirmed by Nov 23 listing** (Nov 16–22 UTC archive dates) | Seven current archives listed; no full restore/hash validation |
-| Seven-day DB backup retention | **Configured Nov 17; rotation observed Nov 18 and Nov 23** | Seven daily archives dated Nov 16–22 in Nov 23 listing |
+| Scheduled DB backup | **Dec 7:** Cron invocation and new Dec 6 UTC archive observed after permission hardening | Seven archives (Nov 30–Dec 6 UTC); no full restore/hash validation or process exit-code check |
+| Seven-day DB backup retention | **Configured Nov 17; rotation observed Nov 18, Nov 23 and Dec 7** | Seven daily archives dated Nov 30–Dec 6 UTC in Dec 7 listing; Nov 29 no longer listed |
 | R2 credential scope | Dedicated media/backup tokens installed; historical broad administrator token revoked | No repeat rotation needed absent new evidence |
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+
+## Backup protection review and permission hardening checkpoint (Dec 7)
+
+- Pre-change: four environment files at 644; backup script and Rclone configuration directory at 775. No other enumerated Ubuntu group members, additional ACLs or matching Compose bind mounts. The backup script and Rclone directory became 700; four environment files became 640 root:ubuntu. Existing 600 files were retained. Operator access, shell syntax and Compose configuration checks passed.
+- First post-change scheduled invocation at Dec 7 04:00:01 JST; new archive dated Dec 6 UTC (3,576,980,523 bytes; object modification time 04:12:29 JST). At 09:44:05 JST, seven archives dated Nov 30–Dec 6 UTC were listed and Nov 29 was absent. This establishes observed delivery and rotation, not process exit status or archive integrity.
+- No service restart, credential rotation, manual backup or policy change. No official notice required by the scoped decision. DB archive encryption remains unapplied; full restoration and cryptographic integrity untested. Dec 13 encryption/isolated restore-test design retained. See [full operations record](operations/backup-permission-hardening-2026-12-07.md).
 
 ## Ubuntu kernel update and controlled reboot checkpoint (Dec 6)
 
@@ -96,6 +105,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Backup protection review and permission hardening, Dec 7](operations/backup-permission-hardening-2026-12-07.md)
 
 - [Ubuntu kernel update and controlled reboot, Dec 6](operations/ubuntu-kernel-155-controlled-reboot-2026-12-06.md)
 

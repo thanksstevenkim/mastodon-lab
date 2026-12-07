@@ -57,6 +57,10 @@
       "source": "981107f97245932aa1b8baf1d26ed9e3bf58ec9d",
       "korean": "ab078cc3b7234368a4a2f20bc2376f3c4b4ee69d"
     },
+    "operations/backup-permission-hardening-2026-12-07.md": {
+      "source": "e9d623a1cde6f6600a35a7afc7ee0436ee882273",
+      "korean": "6c5e4118259bac98e47a092e7dafab47d29e6b8b"
+    },
     "operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16.md": {
       "source": "5b542a519216ed7d8f15564654ad26d2099d2408",
       "korean": "3fe4702b2c878c70df505b9d09ce97c377293439"
