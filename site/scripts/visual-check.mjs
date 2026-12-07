@@ -99,6 +99,12 @@ checks.push(
   {name: 'kernel-155-reboot-ko', path: 'ko/records/operations/ubuntu-kernel-155-controlled-reboot-2026-12-06', width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'recovery-observations', bodyText: '정확한 서비스 중단 시간은 측정하지 않았습니다'},
 );
 
+// December 7 backup protection: both locale routes and matching verification anchor.
+checks.push(
+  {name: 'backup-permission-en', path: 'records/operations/backup-permission-hardening-2026-12-07', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: 'scheduled-backup-verification', bodyText: '3,576,980,523 bytes'},
+  {name: 'backup-permission-ko', path: 'ko/records/operations/backup-permission-hardening-2026-12-07', width: 390, height: 844, expected: '.lab-doc--operations', anchor: 'scheduled-backup-verification', bodyText: '3,576,980,523바이트'},
+);
+
 // Infrastructure records preserve historical evidence boundaries and section IDs.
 checks.push(
   {name: 'r2-backup-desktop-ko', path: 'ko/records/operations/cloudflare-r2-backup-isolation-and-credential-rotation-2026-11-16', width: 1280, height: 800, expected: '.lab-doc--operations', anchor: '3-legacy-media-object-inventory-after-cleanup', bodyText: '과거 복구 시점을 영구적으로 폐기'},
