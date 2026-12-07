@@ -1,12 +1,14 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-07 (JST).
+> **Last documented checkpoint:** 2026-12-08 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the TLS protocol review, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
 
-**CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design scheduled Dec 13. Next scheduled CRYPTO review: Nginx TLS (Dec 8).
+**CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Next CRYPTO checkpoint: isolated backup encryption/restore-test design Dec 13.
+
+**CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design scheduled Dec 13.
 
 **Ubuntu kernel update and controlled reboot completed Dec 6.** Running 155 kernel; six Mastodon containers healthy, both bots running, no failed systemd units, public HTTPS 200, Nori enabled and mismatches `[]`. Preserve 149/151 kernels. No additional server changes indicated by the scoped checks. User-facing maintenance notices reported posted; no full restore or bot functional test. Continue scheduled maintenance without duplicate work.
 
@@ -16,6 +18,7 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
 | Mastodon 4.7.7 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 3:** Web and Sidekiq healthy on new image; local health endpoint OK and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
@@ -30,6 +33,13 @@
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+
+## TLS protocol review checkpoint (Dec 8)
+
+- Nginx active and configuration syntax valid. IPv4 loopback default/no-SNI and three named hosts rejected TLS 1.0/1.1 and negotiated TLS 1.2/1.3 (16/16). Origin certificate trust/hostname and IPv6 negotiation not verified.
+- Four public names previously accepted all four protocol versions (8/16 policy outcomes). Operator changed Cloudflare minimum TLS from 1.0 to 1.2; post-change public probes rejected both legacy protocols and allowed both modern protocols with certificate verification (16/16).
+- Mastodon health and instance API, Subway bot WebFinger and signup bot local health returned HTTP 200; signup webhook GET returned expected 405. Initial signup root probe returned 404 and was replaced with established endpoint checks. Full signup, federation and R2 object transfer not tested.
+- Nginx configuration retained explicitly; no reload, restart, certificate change or container recreation. Global legacy directive remains a consistency issue; reassess before HTTPS virtual-host/default-server changes. Actual Cloudflare-to-origin protocol and legacy client share not measured. See [full operations record](operations/nginx-tls-protocol-hardening-2026-12-08.md).
 
 ## Backup protection review and permission hardening checkpoint (Dec 7)
 
@@ -105,6 +115,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Nginx and Cloudflare TLS protocol review, Dec 8](operations/nginx-tls-protocol-hardening-2026-12-08.md)
 
 - [Backup protection review and permission hardening, Dec 7](operations/backup-permission-hardening-2026-12-07.md)
 
