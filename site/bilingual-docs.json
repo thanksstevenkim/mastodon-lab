@@ -93,6 +93,10 @@
       "source": "6e669361249029505e2f4029c59362205a644ca2",
       "korean": "b3294ae3fe2a8505e1a3b553dd0f1c6b2b3a815a"
     },
+    "operations/nginx-tls-protocol-hardening-2026-12-08.md": {
+      "source": "4efef84feb763566eff55160318d0dbd6b83ca74",
+      "korean": "7f656eedeb74b3720bf0b5b12789dae05ef5e89b"
+    },
     "operations/sidekiq-delivery-retries-and-daily-audit-2026-10-26.md": {
       "source": "731fc4f8ffe70764a33f64a466d27f284eecffd2",
       "korean": "03ce73e93f03f9196cd22921473c7e9583c22643"
