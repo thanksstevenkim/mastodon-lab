@@ -217,5 +217,8 @@
   },
   "sidebar.operations.doc.operations/ssh-host-key-dependency-review-2026-12-11": {
     "message": "SSH 호스트키 의존성 검토"
+  },
+  "sidebar.updates.doc.update-log/4-7-8-security-upgrade-2026-12-11": {
+    "message": "Mastodon 4.7.8 보안 업데이트"
   }
 }

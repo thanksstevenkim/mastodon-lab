@@ -140,6 +140,10 @@
     "update-log/4-7-7-security-upgrade-2026-12-03.md": {
       "source": "da4ec7bcb33e624b57a82fa426b57001c6823e1b",
       "korean": "16e967519b0def2c1e3f765fd0a8de6bf8411473"
+    },
+    "update-log/4-7-8-security-upgrade-2026-12-11.md": {
+      "source": "225132019f8185eaf7d07061a1c1a8fb0720ccd9",
+      "korean": "e39324b96b8c099dc0cabc9d1dd04f99eff798da"
     }
   }
 }

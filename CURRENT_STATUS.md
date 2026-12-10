@@ -6,6 +6,8 @@
 
 ## Next checkpoint
 
+**Mastodon 4.7.8 deployed and verified Dec 11.** Ruby 4.0.10 retained; Web and Sidekiq replaced, existing Streaming image restarted; six healthy containers, origin and Streaming health OK, public HTTP 200, Nori enabled and mismatches `[]`. Completion notice reported posted. Preserve rollback resources; source-branch remote push remains unconfirmed. No further production change indicated. BUILD-001 is a separate proposed build-performance investigation, not yet started or scheduled; exact 4.7.8 build-step timings unavailable.
+
 **CRYPTO-002 SSH host-key dependency review completed Dec 11.** SSH configuration validation passed; independent administrator connection with explicitly selected Ed25519 host key and backup Ed25519 authentication key succeeded with strict trust verification. Existing host keys and algorithm policies retained by operator decision. No SSH change or restart. Next scheduled cryptographic checkpoint: isolated backup encryption/restore-test design Dec 13.
 
 **CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Separate SSH host-key dependency review completed Dec 11; backup encryption/isolated restore-test design remains Dec 13.
@@ -16,7 +18,7 @@
 
 **Ubuntu kernel update and controlled reboot completed Dec 6.** Running 155 kernel; six Mastodon containers healthy, both bots running, no failed systemd units, public HTTPS 200, Nori enabled and mismatches `[]`. Preserve 149/151 kernels. No additional server changes indicated by the scoped checks. User-facing maintenance notices reported posted; no full restore or bot functional test. Continue scheduled maintenance without duplicate work.
 
-**Mastodon 4.7.7 technical deployment is complete.** Remaining follow-up: user-facing notice and confirmation of source-branch remote push; preserve rollback resources. No further server change is indicated by the observed checks. Weekly R2 media-cache maintenance remains in regular operation by the previous decision; the Nov 29 timer execution has not been independently verified in this update. No duplicate cleanup is required absent an alert, failure or configuration change.
+**Mastodon 4.7.7 is superseded by 4.7.8.** The earlier 4.7.7 notice and source-branch remote push remain unconfirmed in its historical record; preserve the 4.7.7 image as the current rollback target. Weekly R2 media-cache maintenance remains in regular operation by the previous decision; the Nov 29 timer execution has not been independently verified in this update. No duplicate cleanup is required absent an alert, failure or configuration change.
 
 ## Workstream status
 
@@ -27,7 +29,9 @@
 | CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
-| Mastodon 4.7.7 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 3:** Web and Sidekiq healthy on new image; local health endpoint OK and public HTTPS 200; Nori enabled and no reported index mismatches | Technical deployment complete; source branch remote push and user-facing notice not confirmed; preserve rollback resources |
+| Mastodon 4.7.8 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 11:** six healthy services; local Web and Streaming health OK, public HTTP 200; Nori enabled, mismatches `[]`; notice reported posted | Preserve rollback image and override; remote source-branch push unconfirmed; no full regression audit |
+| BUILD-001 image build performance | **Proposed, not started:** 4.7.7 final recursive ownership-change step measured 2298.5 seconds; recurring late-build slowness reported for 4.7.8 | Current per-step timing unavailable; isolate bottleneck and compare equivalent builds before any Dockerfile change; no measured improvement or schedule yet |
+| Mastodon 4.7.7 security upgrade (historical) | **Deployed and verified Dec 3; superseded Dec 11** | Preserve as current rollback target; earlier notice and source-branch remote push unconfirmed |
 | Nginx USN-9182-1 security patch | **Installed Nov 22; verified Nov 27:** `nginx` / `nginx-common` installed and candidate `1.24.0-2ubuntu7.21`; running master binary hash matches installed binary; configuration passes, service active, public HTTPS health 200 | Installation actor unconfirmed; no manual update or restart needed; prior origin HTTP/2 decision unchanged, negotiation not retested |
 | R2 media legacy cleanup | Historical media/preview-card batches completed | Do not rerun previously successful deletion batches |
 | Residual nested-path media | **Preserved by decision**: 73,071 objects; 14.601 GiB based on rounded inventory | No broad removal or recovery without specific grounds |
@@ -38,7 +42,14 @@
 | R2 credential scope | Dedicated media/backup tokens installed; historical broad administrator token revoked | No repeat rotation needed absent new evidence |
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
-| Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+| Operational documentation | Dec 11 CRYPTO-002 record merged and Pages workflow succeeded; 4.7.8 bilingual record added in this change | Continue only when actual state/decision changes |
+
+## Mastodon 4.7.8 security upgrade checkpoint (Dec 11)
+
+- Official `v4.7.8` merged without conflicts into `upgrade-4.7.8`, local checkpoint `05b81bb576`. Ruby 4.0.10 and tracked custom Nori/Featured Tag files preserved. No migration or search-index path changes reported.
+- Built and isolated-checked `mustardkim/mastodon-mustard:v4.7.8-ruby4.0.10-05b81bb576`; version, Nori files, JSON-LD files, FFmpeg/ffprobe 9.0.2 and libvips 8.18.5 confirmed. Previous image retained; only Web/Sidekiq Compose image references changed. Dated override backup `/opt/mastodon/docker-compose.override.yml.bak-pre-4.7.8-20261210T174037Z` retained.
+- Web and Sidekiq recreated; existing Streaming image restarted. All six healthy; origin and Streaming health OK, public HTTP 200, Rails Mastodon 4.7.8, Ruby 4.0.10, Nori enabled and mismatches `[]`. No new migration, reindex or unrelated service restart. Seven DB archives dated Dec 3–9 UTC listed; no restore test.
+- Completion notice reported posted. Full regression testing, exact interruption duration and remote source-branch push unconfirmed. BUILD-001 proposed separately; no Dockerfile optimization or measured current build-step timing. See [full upgrade log](update-log/4-7-8-security-upgrade-2026-12-11.md).
 
 ## SSH host-key dependency review checkpoint (Dec 11)
 
@@ -133,6 +144,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Mastodon 4.7.8 security upgrade, Dec 11](update-log/4-7-8-security-upgrade-2026-12-11.md)
 
 - [SSH host-key dependency review, Dec 11](operations/ssh-host-key-dependency-review-2026-12-11.md)
 
