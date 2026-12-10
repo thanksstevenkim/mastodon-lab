@@ -211,5 +211,8 @@
   },
   "sidebar.operations.doc.operations/nginx-tls-protocol-hardening-2026-12-08": {
     "message": "Nginx 및 Cloudflare TLS 프로토콜 점검"
+  },
+  "sidebar.operations.doc.operations/origin-tls-certificate-review-2026-12-10": {
+    "message": "원본 TLS 인증서 검토"
   }
 }
