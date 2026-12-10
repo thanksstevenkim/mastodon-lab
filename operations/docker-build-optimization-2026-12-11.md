@@ -103,3 +103,4 @@ Do not generalize the observed 79.1% reduction to every build or assume every pr
 - [Docker build context](https://docs.docker.com/build/concepts/context/)
 - [Docker build cache optimization](https://docs.docker.com/build/cache/optimize/)
 - [OverlayFS storage driver](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
+- [Beginner's Docker build performance troubleshooting guide (Korean, mastodon-ko-handbook)](https://github.com/thanksstevenkim/mastodon-ko-handbook/blob/main/docs/troubleshooting/docker-build-performance.md)
