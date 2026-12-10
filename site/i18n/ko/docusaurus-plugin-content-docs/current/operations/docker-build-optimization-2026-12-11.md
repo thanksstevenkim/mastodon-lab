@@ -103,3 +103,4 @@ RUN \
 - [Docker 빌드 컨텍스트](https://docs.docker.com/build/concepts/context/)
 - [Docker 빌드 캐시 최적화](https://docs.docker.com/build/cache/optimize/)
 - [OverlayFS 저장 드라이버](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
+- [초심자용 Docker 이미지 빌드 병목 진단 가이드 (mastodon-ko-handbook)](https://github.com/thanksstevenkim/mastodon-ko-handbook/blob/main/docs/troubleshooting/docker-build-performance.md)
