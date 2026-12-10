@@ -214,5 +214,8 @@
   },
   "sidebar.operations.doc.operations/origin-tls-certificate-review-2026-12-10": {
     "message": "원본 TLS 인증서 검토"
+  },
+  "sidebar.operations.doc.operations/ssh-host-key-dependency-review-2026-12-11": {
+    "message": "SSH 호스트키 의존성 검토"
   }
 }
