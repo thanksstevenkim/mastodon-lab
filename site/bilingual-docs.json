@@ -105,6 +105,10 @@
       "source": "731fc4f8ffe70764a33f64a466d27f284eecffd2",
       "korean": "03ce73e93f03f9196cd22921473c7e9583c22643"
     },
+    "operations/ssh-host-key-dependency-review-2026-12-11.md": {
+      "source": "f08a7c4af00a99ea29aceb271bbccdcb3fcfce80",
+      "korean": "537e487634acf9824a8b268e22592bc008dbe058"
+    },
     "operations/ubuntu-kernel-155-controlled-reboot-2026-12-06.md": {
       "source": "3bad6261182324b0a855c6b641672bf7ff728f60",
       "korean": "196bb8c01cdd125541227c2c47e610378acd49eb"
