@@ -1,12 +1,14 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-10 (JST).
+> **Last documented checkpoint:** 2026-12-11 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the SSH host-key, origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
 
-**CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Next scheduled CRYPTO checkpoint: SSH host-key dependency review Dec 11; backup encryption/isolated restore-test design remains Dec 13.
+**CRYPTO-002 SSH host-key dependency review completed Dec 11.** SSH configuration validation passed; independent administrator connection with explicitly selected Ed25519 host key and backup Ed25519 authentication key succeeded with strict trust verification. Existing host keys and algorithm policies retained by operator decision. No SSH change or restart. Next scheduled cryptographic checkpoint: isolated backup encryption/restore-test design Dec 13.
+
+**CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Separate SSH host-key dependency review completed Dec 11; backup encryption/isolated restore-test design remains Dec 13.
 
 **CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Separate backup encryption/restore-test design remains scheduled Dec 13.
 
@@ -20,6 +22,7 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| CRYPTO-002 SSH host-key dependency review | **Completed Dec 11:** strict Ed25519 host-key verification and independent backup-key authentication succeeded; existing keys retained | No SSH changes; other client dependencies, default negotiation, hybrid negotiation and simulated key removal unverified |
 | CRYPTO-003 origin TLS certificate review | **Completed Dec 10:** retained RSA-2048 Origin CA certificate; Full (strict) observed; 3/3 named IPv4 loopback trust and hostname checks passed | ECC migration deferred; no configuration change; actual proxy-to-origin negotiation, per-host overrides, IPv6 and Authenticated Origin Pulls unverified |
 | CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
@@ -36,6 +39,12 @@
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+
+## SSH host-key dependency review checkpoint (Dec 11)
+
+- SSH socket and service active; `sshd -t` passed. Configured host keys include Ed25519, ECDSA and RSA-3072; SHA-1 ssh-rsa absent from inspected host-key algorithm allowlist.
+- Separate client explicitly selected Ed25519 host-key authentication with strict existing trust verification and backup Ed25519 administrator key. Fingerprint matched server inventory and known_hosts; remote hostname assertion and exit status 0 observed. Negotiated classical ECDH P-256 and AES-128-GCM; configured hybrid key-exchange candidate was not negotiated.
+- Operator approved retaining all existing host keys, algorithm settings and trust entries. No SSH configuration edit, key removal or restart. Other clients, automation dependencies, default algorithm selection, privilege escalation and simulated removal not tested. Reassess on relevant security guidance changes, suspected compromise, renewal or separately scoped policy change. See [full operations record](operations/ssh-host-key-dependency-review-2026-12-11.md).
 
 ## Origin TLS certificate review checkpoint (Dec 10)
 
@@ -124,6 +133,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [SSH host-key dependency review, Dec 11](operations/ssh-host-key-dependency-review-2026-12-11.md)
 
 - [Origin TLS certificate review, Dec 10](operations/origin-tls-certificate-review-2026-12-10.md)
 
