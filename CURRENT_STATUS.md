@@ -6,7 +6,9 @@
 
 ## Next checkpoint
 
-**Mastodon 4.7.8 deployed and verified Dec 11.** Ruby 4.0.10 retained; Web and Sidekiq replaced, existing Streaming image restarted; six healthy containers, origin and Streaming health OK, public HTTP 200, Nori enabled and mismatches `[]`. Completion notice reported posted. Preserve rollback resources; source-branch remote push remains unconfirmed. No further production change indicated. BUILD-001 is a separate proposed build-performance investigation, not yet started or scheduled; exact 4.7.8 build-step timings unavailable.
+**Mastodon 4.7.8 deployed and verified Dec 11.** Ruby 4.0.10 retained; Web and Sidekiq replaced, existing Streaming image restarted; six healthy containers, origin and Streaming health OK, public HTTP 200, Nori enabled and mismatches `[]`. Completion notice reported posted. Preserve rollback resources; source-branch remote push remains unconfirmed. No further production change indicated. BUILD-001 optimization experiments and local adoption completed separately; production deployment of the optimized image is deferred to the next upgrade.
+
+**BUILD-001 source optimization completed Dec 11.** Experiment 3 build time 371s vs 1776s in experiment 2 (79.1% shorter); image size 812,211,533 vs 1,145,375,673 bytes (29.1% smaller than production baseline). Isolated validation passed; local commit `980eebf947ba12fb2c4a72cfc38608c58e61a594` on `perf/bootsnap-layer-optimization-20261211`. Preserve and inherit this commit in the next Mastodon upgrade; remote source push and production deployment unconfirmed. No extra rebuild or container replacement indicated.
 
 **CRYPTO-002 SSH host-key dependency review completed Dec 11.** SSH configuration validation passed; independent administrator connection with explicitly selected Ed25519 host key and backup Ed25519 authentication key succeeded with strict trust verification. Existing host keys and algorithm policies retained by operator decision. No SSH change or restart. Next scheduled cryptographic checkpoint: isolated backup encryption/restore-test design Dec 13.
 
@@ -30,7 +32,7 @@
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
 | Mastodon 4.7.8 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 11:** six healthy services; local Web and Streaming health OK, public HTTP 200; Nori enabled, mismatches `[]`; notice reported posted | Preserve rollback image and override; remote source-branch push unconfirmed; no full regression audit |
-| BUILD-001 image build performance | **Proposed, not started:** 4.7.7 final recursive ownership-change step measured 2298.5 seconds; recurring late-build slowness reported for 4.7.8 | Current per-step timing unavailable; isolate bottleneck and compare equivalent builds before any Dockerfile change; no measured improvement or schedule yet |
+| BUILD-001 image build performance | **Local optimization completed Dec 11:** three experiments, context exclusion and runtime-user Bootsnap; 1776 → 371s, 1145375673 → 812211533 bytes; isolated checks and local commit passed | Preserve `980eebf947`; source push unconfirmed; inherit on next upgrade, verify correct build metadata and deployment; no current production image change |
 | Mastodon 4.7.7 security upgrade (historical) | **Deployed and verified Dec 3; superseded Dec 11** | Preserve as current rollback target; earlier notice and source-branch remote push unconfirmed |
 | Nginx USN-9182-1 security patch | **Installed Nov 22; verified Nov 27:** `nginx` / `nginx-common` installed and candidate `1.24.0-2ubuntu7.21`; running master binary hash matches installed binary; configuration passes, service active, public HTTPS health 200 | Installation actor unconfirmed; no manual update or restart needed; prior origin HTTP/2 decision unchanged, negotiation not retested |
 | R2 media legacy cleanup | Historical media/preview-card batches completed | Do not rerun previously successful deletion batches |
@@ -49,7 +51,14 @@
 - Official `v4.7.8` merged without conflicts into `upgrade-4.7.8`, local checkpoint `05b81bb576`. Ruby 4.0.10 and tracked custom Nori/Featured Tag files preserved. No migration or search-index path changes reported.
 - Built and isolated-checked `mustardkim/mastodon-mustard:v4.7.8-ruby4.0.10-05b81bb576`; version, Nori files, JSON-LD files, FFmpeg/ffprobe 9.0.2 and libvips 8.18.5 confirmed. Previous image retained; only Web/Sidekiq Compose image references changed. Dated override backup `/opt/mastodon/docker-compose.override.yml.bak-pre-4.7.8-20261210T174037Z` retained.
 - Web and Sidekiq recreated; existing Streaming image restarted. All six healthy; origin and Streaming health OK, public HTTP 200, Rails Mastodon 4.7.8, Ruby 4.0.10, Nori enabled and mismatches `[]`. No new migration, reindex or unrelated service restart. Seven DB archives dated Dec 3–9 UTC listed; no restore test.
-- Completion notice reported posted. Full regression testing, exact interruption duration and remote source-branch push unconfirmed. BUILD-001 proposed separately; no Dockerfile optimization or measured current build-step timing. See [full upgrade log](update-log/4-7-8-security-upgrade-2026-12-11.md).
+- Completion notice reported posted. Full regression testing, exact interruption duration and remote source-branch push unconfirmed. BUILD-001 subsequently completed as a separate local optimization experiment; see its checkpoint below. See [full upgrade log](update-log/4-7-8-security-upgrade-2026-12-11.md).
+
+## BUILD-001 Docker build optimization checkpoint (Dec 11)
+
+- Experiment 1 combined two layers, saving approximately 75 MB; isolated validation passed. Experiment 2 timed recursive ownership change at 1599.245s and Bootsnap at 2.475s; total 1776s. Local tmp inventory: 234 MiB and 36,976 files; no tracked tmp files; the final source COPY included this directory.
+- Experiment 3 retained runtime-user precompilation and added tmp exclusion in `.dockerignore`. Total 371s, recursive ownership 0.001s, Bootsnap 6.333s. Image size 812,211,533 bytes; 79.1% observed time reduction vs experiment 2 and 29.1% size reduction vs existing 4.7.8 image. Sequential cache-assisted observations, not controlled repeated benchmarks.
+- Isolated validation: UID/GID 991, runtime write permissions, 13,010 cache files / 103 MiB, no RuboCop or RSpec cache, Bundler and Bootsnap checks, Mastodon 4.7.8 / Ruby 4.0.10, seven selected file hashes, assets and media-tool versions passed. Full Rails startup and production integration untested.
+- Accepted two-file patch committed locally as `980eebf947ba12fb2c4a72cfc38608c58e61a594` on `perf/bootsnap-layer-optimization-20261211`; clean worktree. Experiment image was built before commit with original SOURCE_COMMIT. Remote push not confirmed. No production image or container replacement; inherit the patch in the next upgrade. See [full operations record](operations/docker-build-optimization-2026-12-11.md).
 
 ## SSH host-key dependency review checkpoint (Dec 11)
 
@@ -144,6 +153,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [BUILD-001 Docker image build optimization, Dec 11](operations/docker-build-optimization-2026-12-11.md)
 
 - [Mastodon 4.7.8 security upgrade, Dec 11](update-log/4-7-8-security-upgrade-2026-12-11.md)
 

@@ -220,5 +220,8 @@
   },
   "sidebar.updates.doc.update-log/4-7-8-security-upgrade-2026-12-11": {
     "message": "Mastodon 4.7.8 보안 업데이트"
+  },
+  "sidebar.operations.doc.operations/docker-build-optimization-2026-12-11": {
+    "message": "Mastodon Docker 이미지 빌드 최적화 (BUILD-001)"
   }
 }
