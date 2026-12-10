@@ -1,12 +1,14 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-08 (JST).
+> **Last documented checkpoint:** 2026-12-10 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the TLS protocol review, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
 
-**CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Next CRYPTO checkpoint: isolated backup encryption/restore-test design Dec 13.
+**CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Next scheduled CRYPTO checkpoint: SSH host-key dependency review Dec 11; backup encryption/isolated restore-test design remains Dec 13.
+
+**CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Separate backup encryption/restore-test design remains scheduled Dec 13.
 
 **CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design scheduled Dec 13.
 
@@ -18,6 +20,7 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| CRYPTO-003 origin TLS certificate review | **Completed Dec 10:** retained RSA-2048 Origin CA certificate; Full (strict) observed; 3/3 named IPv4 loopback trust and hostname checks passed | ECC migration deferred; no configuration change; actual proxy-to-origin negotiation, per-host overrides, IPv6 and Authenticated Origin Pulls unverified |
 | CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
@@ -33,6 +36,12 @@
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 3 Mastodon 4.7.7 upgrade record added alongside Nov 27 Nginx verification; prior handbook consolidation retained | Continue only when actual state/decision changes |
+
+## Origin TLS certificate review checkpoint (Dec 10)
+
+- One unique certificate referenced by four HTTPS server blocks (default and three named hosts); Cloudflare dashboard listed one matching certificate. All DNS records proxied per operator report. Current zone mode Full (strict), automatic management enabled.
+- Direct IPv4 loopback checks with the Cloudflare RSA Origin CA root, SNI and strict hostname verification succeeded for mustard.blog, pick.mustard.blog and signup.mustard.blog. TLS 1.3, `TLS_AES_256_GCM_SHA384`, RSA-PSS/SHA-256 and X25519 observed. No new public endpoint or full application test.
+- Retain existing certificate by operator decision; no issuance, revocation, configuration change or restart. Reassess on relevant security guidance changes, suspected compromise, certificate renewal or HTTPS restructuring. Actual Cloudflare-to-origin negotiation, per-host overrides, IPv6 and Authenticated Origin Pulls not verified. See [full operations record](operations/origin-tls-certificate-review-2026-12-10.md).
 
 ## TLS protocol review checkpoint (Dec 8)
 
@@ -115,6 +124,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Origin TLS certificate review, Dec 10](operations/origin-tls-certificate-review-2026-12-10.md)
 
 - [Nginx and Cloudflare TLS protocol review, Dec 8](operations/nginx-tls-protocol-hardening-2026-12-08.md)
 
