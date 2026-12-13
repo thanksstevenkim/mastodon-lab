@@ -57,6 +57,10 @@
       "source": "981107f97245932aa1b8baf1d26ed9e3bf58ec9d",
       "korean": "ab078cc3b7234368a4a2f20bc2376f3c4b4ee69d"
     },
+    "operations/backup-encryption-restore-design-2026-12-13.md": {
+      "source": "95a3fc7d7e63f75925f9292d997e5029296fa367",
+      "korean": "953e51a768bc32ddcd2f81a8c1405abc868abfb3"
+    },
     "operations/backup-permission-hardening-2026-12-07.md": {
       "source": "e9d623a1cde6f6600a35a7afc7ee0436ee882273",
       "korean": "6c5e4118259bac98e47a092e7dafab47d29e6b8b"
