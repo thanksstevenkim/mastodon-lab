@@ -1,22 +1,24 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-11 (JST).
+> **Last documented checkpoint:** 2026-12-13 (JST).
 >
 > This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the SSH host-key, origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu kernel, Nginx and Mastodon/Ruby security-patch checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
 
+**CRYPTO-006/007 backup encryption and isolated restore-test design approved Dec 13.** Adopt age with two independent recipients and private identities outside production; maintain existing backups until isolated validation and separate cutover approval. Host tool/space inventory completed; no package installation, key creation, encryption or restore test. Production archive encryption remains unapplied. Next scheduled CRYPTO checkpoint: ActivityPub transition tracking Dec 16.
+
 **Mastodon 4.7.8 deployed and verified Dec 11.** Ruby 4.0.10 retained; Web and Sidekiq replaced, existing Streaming image restarted; six healthy containers, origin and Streaming health OK, public HTTP 200, Nori enabled and mismatches `[]`. Completion notice reported posted. Preserve rollback resources; source-branch remote push remains unconfirmed. No further production change indicated. BUILD-001 optimization experiments and local adoption completed separately; production deployment of the optimized image is deferred to the next upgrade.
 
 **BUILD-001 source optimization completed Dec 11.** Experiment 3 build time 371s vs 1776s in experiment 2 (79.1% shorter); image size 812,211,533 vs 1,145,375,673 bytes (29.1% smaller than production baseline). Isolated validation passed; local commit `980eebf947ba12fb2c4a72cfc38608c58e61a594` on `perf/bootsnap-layer-optimization-20261211`. Preserve and inherit this commit in the next Mastodon upgrade; remote source push and production deployment unconfirmed. No extra rebuild or container replacement indicated.
 
-**CRYPTO-002 SSH host-key dependency review completed Dec 11.** SSH configuration validation passed; independent administrator connection with explicitly selected Ed25519 host key and backup Ed25519 authentication key succeeded with strict trust verification. Existing host keys and algorithm policies retained by operator decision. No SSH change or restart. Next scheduled cryptographic checkpoint: isolated backup encryption/restore-test design Dec 13.
+**CRYPTO-002 SSH host-key dependency review completed Dec 11.** SSH configuration validation passed; independent administrator connection with explicitly selected Ed25519 host key and backup Ed25519 authentication key succeeded with strict trust verification. Existing host keys and algorithm policies retained by operator decision. No SSH change or restart. Backup encryption/restore-test design subsequently approved Dec 13.
 
-**CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Separate SSH host-key dependency review completed Dec 11; backup encryption/isolated restore-test design remains Dec 13.
+**CRYPTO-003 origin TLS certificate review completed Dec 10.** Existing RSA-2048 Origin CA certificate retained by operator decision; ECC migration deferred. Cloudflare showed Full (strict) with automatic management; three named IPv4 loopback probes passed certificate chain and hostname verification. No production change. Separate SSH host-key dependency review completed Dec 11; backup encryption/isolated restore-test design subsequently approved Dec 13.
 
-**CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Separate backup encryption/restore-test design remains scheduled Dec 13.
+**CRYPTO-004 TLS review and Cloudflare edge hardening completed Dec 8.** Minimum edge TLS raised from 1.0 to 1.2; origin and post-change public negotiation each matched all 16 expected outcomes. Scoped service checks passed. Retain current Nginx configuration by operator decision; revisit the broad global TLS directive before HTTPS virtual-host/default-server changes. No immediate server change indicated. Separate backup encryption/restore-test design approved Dec 13.
 
-**CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design scheduled Dec 13.
+**CRYPTO-006/007 backup protection review and permission hardening completed Dec 7.** Six local targets hardened; Compose and access checks passed. First subsequent scheduled DB backup present (3,576,980,523 bytes); seven archives retained, Nov 30–Dec 6 UTC. No further server change or manual rerun indicated. DB archive encryption remains unapplied; isolated encryption/restore-test design approved Dec 13.
 
 **Ubuntu kernel update and controlled reboot completed Dec 6.** Running 155 kernel; six Mastodon containers healthy, both bots running, no failed systemd units, public HTTPS 200, Nori enabled and mismatches `[]`. Preserve 149/151 kernels. No additional server changes indicated by the scoped checks. User-facing maintenance notices reported posted; no full restore or bot functional test. Continue scheduled maintenance without duplicate work.
 
@@ -26,10 +28,11 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
+| CRYPTO-006/007 backup encryption and isolated restore-test design | **Design approved Dec 13:** age, two independent recipients, isolated validation and guarded cutover | No keys generated, encryption applied or restore tested; implementation deferred |
 | CRYPTO-002 SSH host-key dependency review | **Completed Dec 11:** strict Ed25519 host-key verification and independent backup-key authentication succeeded; existing keys retained | No SSH changes; other client dependencies, default negotiation, hybrid negotiation and simulated key removal unverified |
 | CRYPTO-003 origin TLS certificate review | **Completed Dec 10:** retained RSA-2048 Origin CA certificate; Full (strict) observed; 3/3 named IPv4 loopback trust and hostname checks passed | ECC migration deferred; no configuration change; actual proxy-to-origin negotiation, per-host overrides, IPv6 and Authenticated Origin Pulls unverified |
 | CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
-| CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design remains scheduled |
+| CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design approved; implementation and testing pending |
 | Ubuntu kernel update and controlled reboot | **Completed Dec 6:** 149 → 155; automatic recovery, six healthy containers, both bots running, public HTTP 200; no failed units | Preserve old kernels; no further restart indicated; individual backup/snapshot execution and functional bot tests not verified |
 | Mastodon 4.7.8 security upgrade (Ruby 4.0.10 retained) | **Deployed and verified Dec 11:** six healthy services; local Web and Streaming health OK, public HTTP 200; Nori enabled, mismatches `[]`; notice reported posted | Preserve rollback image and override; remote source-branch push unconfirmed; no full regression audit |
 | BUILD-001 image build performance | **Local optimization completed Dec 11:** three experiments, context exclusion and runtime-user Bootsnap; 1776 → 371s, 1145375673 → 812211533 bytes; isolated checks and local commit passed | Preserve `980eebf947`; source push unconfirmed; inherit on next upgrade, verify correct build metadata and deployment; no current production image change |
@@ -83,7 +86,7 @@
 
 - Pre-change: four environment files at 644; backup script and Rclone configuration directory at 775. No other enumerated Ubuntu group members, additional ACLs or matching Compose bind mounts. The backup script and Rclone directory became 700; four environment files became 640 root:ubuntu. Existing 600 files were retained. Operator access, shell syntax and Compose configuration checks passed.
 - First post-change scheduled invocation at Dec 7 04:00:01 JST; new archive dated Dec 6 UTC (3,576,980,523 bytes; object modification time 04:12:29 JST). At 09:44:05 JST, seven archives dated Nov 30–Dec 6 UTC were listed and Nov 29 was absent. This establishes observed delivery and rotation, not process exit status or archive integrity.
-- No service restart, credential rotation, manual backup or policy change. No official notice required by the scoped decision. DB archive encryption remains unapplied; full restoration and cryptographic integrity untested. Dec 13 encryption/isolated restore-test design retained. See [full operations record](operations/backup-permission-hardening-2026-12-07.md).
+- No service restart, credential rotation, manual backup or policy change. No official notice required by the scoped decision. DB archive encryption remains unapplied; full restoration and cryptographic integrity untested. Dec 13 encryption/isolated restore-test design subsequently approved; implementation pending. See [full operations record](operations/backup-permission-hardening-2026-12-07.md).
 
 ## Ubuntu kernel update and controlled reboot checkpoint (Dec 6)
 
@@ -153,6 +156,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [Backup encryption and isolated restore-test design, Dec 13](operations/backup-encryption-restore-design-2026-12-13.md)
 
 - [BUILD-001 Docker image build optimization, Dec 11](operations/docker-build-optimization-2026-12-11.md)
 
