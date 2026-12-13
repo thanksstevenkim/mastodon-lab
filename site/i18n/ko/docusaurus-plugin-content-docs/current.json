@@ -223,5 +223,8 @@
   },
   "sidebar.operations.doc.operations/docker-build-optimization-2026-12-11": {
     "message": "Mastodon Docker 이미지 빌드 최적화 (BUILD-001)"
+  },
+  "sidebar.operations.doc.operations/backup-encryption-restore-design-2026-12-13": {
+    "message": "백업 암호화 및 격리 복원 시험 설계"
   }
 }
