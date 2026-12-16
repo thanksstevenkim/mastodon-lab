@@ -226,5 +226,8 @@
   },
   "sidebar.operations.doc.operations/backup-encryption-restore-design-2026-12-13": {
     "message": "백업 암호화 및 격리 복원 시험 설계"
+  },
+  "sidebar.updates.doc.update-log/4-7-9-security-upgrade-2026-12-16": {
+    "message": "Mastodon 4.7.9 보안 업데이트"
   }
 }
