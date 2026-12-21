@@ -229,5 +229,11 @@
   },
   "sidebar.updates.doc.update-log/4-7-9-security-upgrade-2026-12-16": {
     "message": "Mastodon 4.7.9 보안 업데이트"
+  },
+  "sidebar.operations.doc.operations/weekly-maintenance-and-security-review-2026-12-21": {
+    "message": "주간 유지보수 및 보안 점검 (2026-12-21)"
+  },
+  "sidebar.updates.doc.update-log/4-7-10-security-upgrade-2026-12-21": {
+    "message": "Mastodon 4.7.10 보안 업데이트 (2026-12-21)"
   }
 }
