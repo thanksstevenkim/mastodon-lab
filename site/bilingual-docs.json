@@ -125,6 +125,10 @@
       "source": "ba7f14a1d50e93eb9a05e4282eb54883b9339052",
       "korean": "09d6f6e3f290e3332cf51134e41e0dd723698214"
     },
+    "operations/weekly-maintenance-and-security-review-2026-12-21.md": {
+      "source": "8bfa0f24e84cb1de1bec4c3ef3087195122a1977",
+      "korean": "f1d61b4e8468892bcdb6939560de7e0582d73344"
+    },
     "runbooks/runtime-dependency-security-patches.md": {
       "source": "c1c0b5e4e669112ef85e78e0e0fff2ead4c89109",
       "korean": "02abd9ad0f54ae54c9a3da07b1f9657f24933af1"
@@ -136,6 +140,10 @@
     "runbooks/upgrade.md": {
       "source": "05d92daf0e000b4c463dacc43a437cea495b7daf",
       "korean": "c21a459d3234e61c08f9ae040033c2899bd70c2d"
+    },
+    "update-log/4-7-10-security-upgrade-2026-12-21.md": {
+      "source": "6689a3bb2c38a3dd3926e72a12326088c775bbbc",
+      "korean": "da10eb8b8d80b80f4f82350a4084eafad90be1fb"
     },
     "update-log/4-7-5-security-upgrade-2026-11-13.md": {
       "source": "3a6b242d0feb64e917688bd55969a6ca03380da0",
