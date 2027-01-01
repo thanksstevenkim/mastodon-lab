@@ -235,5 +235,8 @@
   },
   "sidebar.updates.doc.update-log/4-7-10-security-upgrade-2026-12-21": {
     "message": "Mastodon 4.7.10 보안 업데이트 (2026-12-21)"
+  },
+  "sidebar.operations.doc.operations/nist-cryptographic-transition-impact-assessment-2027-01-01": {
+    "message": "NIST 암호화 전환 영향도 평가 (2027-01-01)"
   }
 }

@@ -105,6 +105,10 @@
       "source": "4efef84feb763566eff55160318d0dbd6b83ca74",
       "korean": "7f656eedeb74b3720bf0b5b12789dae05ef5e89b"
     },
+    "operations/nist-cryptographic-transition-impact-assessment-2027-01-01.md": {
+      "source": "c5c8b6439e341838855c5f57ec1a1fdc7656dbf7",
+      "korean": "162d31692ac88f1eb8f4ca935f9f4255aae8c45a"
+    },
     "operations/origin-tls-certificate-review-2026-12-10.md": {
       "source": "5169091ddb94937b8a7ac5af295c0a4434c2d14d",
       "korean": "8a0c496b1d24d170da1b2964b8d883b292f507ba"
