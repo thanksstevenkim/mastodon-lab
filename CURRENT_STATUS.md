@@ -1,16 +1,18 @@
 # Current Operations Status
 
-> **Last documented checkpoint:** 2026-12-21 (JST).
+> **Last documented checkpoint:** 2027-01-01 (JST).
 >
-> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the SSH host-key, origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu maintenance, Nginx, Mastodon/Ruby security-patch and weekly health checkpoints; silence about other workstreams does not prove their health or completion.
+> This is the latest **recorded decision and observed-result index**, not a live production dashboard. It covers the NIST cryptographic transition impact assessment, SSH host-key, origin certificate and TLS protocol reviews, R2 maintenance, backup permission hardening and the latest Ubuntu maintenance, Nginx, Mastodon/Ruby security-patch and weekly health checkpoints; silence about other workstreams does not prove their health or completion.
 
 ## Next checkpoint
+
+**NIST cryptographic transition impact assessment completed Jan 1.** The sampled SSH connection negotiated a hybrid key exchange when explicitly selected; default client preference still selected P-256, and administrator authentication was not verified in these probes. Cloudflare Full (strict) retained; origin TLS and federation migration remain separate. Backup design remains unapplied; consider age 1.4.0+ hybrid recipients with isolated validation and separate cutover approval. GitHub SSH authentication succeeded in one sampled session; deployment paths unverified. No environment changes. Next candidates: scoped SSH client preference review and hybrid backup implementation planning; no dates or changes authorized. See [impact assessment](operations/nist-cryptographic-transition-impact-assessment-2027-01-01.md).
 
 **Mastodon 4.7.10 deployed and scoped verification passed Dec 21.** Ruby 4.0.10, Nori and existing Streaming retained; 6/6 healthy, HTTP 200 for Mastodon and Subway bot, mismatches `[]`, zero queued jobs. Source branch and image push confirmed. Preserve 4.7.9 rollback resources. Seven dependency audit findings remain unresolved and were present in both images; no clean audit claim. Track upstream fixes, not an automatic dependency rebuild.
 
 **Weekly health/security review and selective Ubuntu maintenance completed Dec 21.** No sustained disruption established by scoped traffic observations. Docker 29.10.2 verified after reboot; six healthy Mastodon containers, both bots running, RAID `[UU]`, zero failed units after stabilization. Nine PostgreSQL/libpq package updates deferred; review separately. Seven Mastodon backup archives and seven Subway backup successes observed, with recurring copy errors preceding success; restoration not tested. No additional immediate production change indicated.
 
-**CRYPTO-006/007 backup encryption and isolated restore-test design approved Dec 13.** Adopt age with two independent recipients and private identities outside production; maintain existing backups until isolated validation and separate cutover approval. Host tool/space inventory completed; no package installation, key creation, encryption or restore test. Production archive encryption remains unapplied. Next scheduled CRYPTO checkpoint: ActivityPub transition tracking Dec 16.
+**CRYPTO-006/007 backup encryption and isolated restore-test design approved Dec 13.** Adopt age with two independent recipients and private identities outside production; maintain existing backups until isolated validation and separate cutover approval. Host tool/space inventory completed; no package installation, key creation, encryption or restore test. Production archive encryption remains unapplied. Jan 1 impact assessment recommends a post-quantum hybrid recipient design; no implementation or cutover authorized.
 
 **Mastodon 4.7.9 deployed and verified Dec 16 (historical, superseded Dec 21).** Ruby 4.0.10 and Nori retained; six healthy services, origin and Streaming health OK, public HTTP 200, mismatches `[]`. Completion notice reported posted. BUILD-001 deployed. The 4.7.8 rollback resources were preserved at that checkpoint; its successor now uses 4.7.9 as the immediate rollback target. The Dec 16 source push remains unconfirmed.
 
@@ -32,8 +34,9 @@
 
 | Workstream | Latest recorded state | Boundary / next action |
 | --- | --- | --- |
-| CRYPTO-006/007 backup encryption and isolated restore-test design | **Design approved Dec 13:** age, two independent recipients, isolated validation and guarded cutover | No keys generated, encryption applied or restore tested; implementation deferred |
-| CRYPTO-002 SSH host-key dependency review | **Completed Dec 11:** strict Ed25519 host-key verification and independent backup-key authentication succeeded; existing keys retained | No SSH changes; other client dependencies, default negotiation, hybrid negotiation and simulated key removal unverified |
+| NIST cryptographic transition assessment | **Completed Jan 1:** scoped SSH, origin TLS/Cloudflare, federation, backup candidate and GitHub review | No operational change; follow-up candidates require separate scoped approval; see the [assessment](operations/nist-cryptographic-transition-impact-assessment-2027-01-01.md) |
+| CRYPTO-006/007 backup encryption and isolated restore-test design | **Design approved Dec 13; reassessed Jan 1:** age, two independent recipients, isolated validation and guarded cutover; 1.4.0+ hybrid recipients proposed | No keys generated, encryption applied or restore tested; package provenance and implementation pending |
+| CRYPTO-002 SSH host-key dependency review | **Completed Dec 11:** strict Ed25519 host-key verification and independent backup-key authentication succeeded; existing keys retained | Jan 1: hybrid negotiation observed without user authentication; default client P-256 and override preference observed; no SSH changes, fresh authenticated access or simulated key removal |
 | CRYPTO-003 origin TLS certificate review | **Completed Dec 10:** retained RSA-2048 Origin CA certificate; Full (strict) observed; 3/3 named IPv4 loopback trust and hostname checks passed | ECC migration deferred; no configuration change; actual proxy-to-origin negotiation, per-host overrides, IPv6 and Authenticated Origin Pulls unverified |
 | CRYPTO-004 TLS protocol review | **Completed Dec 8:** Cloudflare minimum TLS 1.0 → 1.2; 16/16 origin and 16/16 post-change public outcomes matched; scoped endpoint checks passed | Nginx unchanged; global legacy directive retained by decision; IPv6 origin negotiation, full application functions and actual edge-to-origin connection not tested |
 | CRYPTO-006/007 backup protection and permissions | **Completed Dec 7:** six targets hardened; access and Compose checks passed; first subsequent scheduled backup and rotation observed | No restart or manual backup; archive encryption not applied, integrity and full restore untested; Dec 13 design approved; implementation and testing pending |
@@ -54,6 +57,12 @@
 | Historical backup originals in media bucket | **Seven Nov 8–14 archives explicitly deleted Nov 23**; post-delete file listing empty | Old recovery points no longer available; no change to preserved media objects |
 | Weekly remote-media cache cleanup | **First automatic run succeeded Nov 22**; 0 eligible media removed; Healthchecks notifier logged `DELIVERED` | Normal weekly operation; next scheduled Nov 29 04:00 JST; provider-side receipt not independently checked |
 | Operational documentation | Dec 21 weekly maintenance and 4.7.10 bilingual records and status update included in this change | CI, merge and Pages publication tracked separately |
+
+## NIST cryptographic transition impact assessment checkpoint (Jan 1)
+
+- Revised NIST overview and algorithm-specific timelines reviewed. The two sampled server SSH handshakes selected classical P-256 by default and a hybrid KEX when explicitly selected. Host key authentication was Ed25519; administrator login was not verified. Effective client preference differed from the built-in default. GitHub SSH authentication succeeded using Ed25519 after classical P-256 key exchange; other CI/deployment paths remain unverified.
+- Host Nginx/OpenSSL 1.24.0/3.0.13; Cloudflare automatic SSL/TLS running Full (strict), automatic key exchange and both compliance constraints off. Actual edge-to-origin group unverified; do not force a hybrid-only origin policy. Mastodon web container Ruby 4.0.10/OpenSSL 3.5.10; upstream federation signing migration and interoperability remain separate.
+- age not installed; locally cached Ubuntu 24.04 candidate predates built-in hybrid support. Recommend evaluating age 1.4.0+ with two independent hybrid recipients under the existing isolation, key custody, validation and separately approved cutover design. No key generation, package installation, service/configuration change, deployment, archive encryption or restore test. See [full operations record](operations/nist-cryptographic-transition-impact-assessment-2027-01-01.md).
 
 ## Mastodon 4.7.10 security upgrade checkpoint (Dec 21)
 
@@ -180,6 +189,8 @@
 - Do not conflate Elasticsearch encrypted snapshots with application DB backups. No unrelated production services, R2 objects, or existing historical logs were changed by the Nov 18 documentation update.
 
 ## Source records
+
+- [NIST cryptographic transition impact assessment, Jan 1](operations/nist-cryptographic-transition-impact-assessment-2027-01-01.md)
 
 - [Mastodon 4.7.10 security upgrade, Dec 21](update-log/4-7-10-security-upgrade-2026-12-21.md)
 
